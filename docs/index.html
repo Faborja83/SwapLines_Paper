@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>USD Swap-Line Network Animation</title>
+  <style>
+    :root {
+      --ink: #1f2933;
+      --muted: #52606d;
+      --line: #d9e2ec;
+    }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: linear-gradient(180deg, #f8fbfd 0%, #eef4f8 100%);
+      color: var(--ink);
+    }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 36px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      line-height: 1.15;
+    }
+    .deck {
+      color: var(--muted);
+      max-width: 850px;
+      font-size: 17px;
+      line-height: 1.45;
+      margin-bottom: 18px;
+    }
+    .controls {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+      background: rgba(255,255,255,0.86);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+    }
+    button {
+      border: 0;
+      background: #17324d;
+      color: white;
+      border-radius: 999px;
+      padding: 10px 16px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    input[type=range] {
+      flex: 1 1 360px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 18px;
+    }
+    .panel {
+      background: rgba(255,255,255,0.88);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.07);
+      overflow: hidden;
+    }
+    #viz {
+      width: 100%;
+      height: 760px;
+      display: block;
+      background: radial-gradient(circle at 50% 40%, #ffffff 0%, #f4f8fb 62%, #edf3f7 100%);
+    }
+    .side {
+      padding: 18px 18px 14px;
+    }
+    .kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 11px;
+      color: #7b8794;
+      margin-bottom: 8px;
+    }
+    .date {
+      font-size: 28px;
+      margin: 0 0 14px;
+    }
+    .stat {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--line);
+      padding: 10px 0;
+      font-size: 15px;
+    }
+    .legend {
+      margin-top: 16px;
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+    }
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 8px 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+    .foot {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+      margin-top: 16px;
+    }
+    .loading {
+      padding: 28px;
+      color: var(--muted);
+    }
+    @media (max-width: 980px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      #viz {
+        height: 620px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>USD Swap-Line Network, 2000-2025</h1>
+    <div class="deck">
+      A time-varying view of the bilateral USD swap-line network used in the paper. Node color shows each country's
+      distance from the Federal Reserve in the network snapshot for that month, and node size scales with in-closeness.
+    </div>
+    <div class="controls panel">
+      <button id="playBtn">Play</button>
+      <input id="slider" type="range" min="0" max="0" value="0" step="1">
+      <div id="sliderLabel" style="font-size:14px;color:#52606d;"></div>
+    </div>
+    <div class="grid">
+      <div class="panel">
+        <svg id="viz" viewBox="0 0 920 760"></svg>
+      </div>
+      <div class="panel side">
+        <div class="kicker">Snapshot</div>
+        <h2 id="dateLabel" class="date">Loading...</h2>
+        <div class="stat"><span>Direct links to Fed</span><strong id="statDirect">-</strong></div>
+        <div class="stat"><span>Two steps away</span><strong id="statIndirect">-</strong></div>
+        <div class="stat"><span>Further connected</span><strong id="statConnected">-</strong></div>
+        <div class="stat"><span>Active USD edges</span><strong id="statEdges">-</strong></div>
+        <div class="legend">
+          <div class="legend-row"><span class="swatch" style="background:#c94f3d;"></span>Direct link to the Fed</div>
+          <div class="legend-row"><span class="swatch" style="background:#f4a261;"></span>Two steps from the Fed</div>
+          <div class="legend-row"><span class="swatch" style="background:#4c78a8;"></span>Further connected to the network</div>
+          <div class="legend-row"><span class="swatch" style="background:#c9d1d9;"></span>Disconnected</div>
+          <div class="legend-row"><span class="swatch" style="background:#1b263b;"></span>Federal Reserve node</div>
+        </div>
+        <div class="foot">
+          This page is optimized for GitHub Pages. The layout is fixed across time so changes in connectivity reflect
+          network evolution rather than node movement.
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const svg = document.getElementById('viz');
+    const slider = document.getElementById('slider');
+    const playBtn = document.getElementById('playBtn');
+    const sliderLabel = document.getElementById('sliderLabel');
+    const dateLabel = document.getElementById('dateLabel');
+    const statDirect = document.getElementById('statDirect');
+    const statIndirect = document.getElementById('statIndirect');
+    const statConnected = document.getElementById('statConnected');
+    const statEdges = document.getElementById('statEdges');
+
+    const width = 920;
+    const height = 760;
+    const margin = 56;
+    const labelIsos = new Set([
+      'USA', 'CAN', 'MEX', 'GBR', 'CHE', 'EA', 'JPN', 'KOR', 'SGP',
+      'HKG', 'AUS', 'NZL', 'BRA', 'IDN', 'CHN'
+    ]);
+
+    let data = null;
+    let playing = false;
+    let timer = null;
+
+    function project(pos) {
+      return {
+        x: width / 2 + pos.x * (width / 2 - margin),
+        y: height / 2 - pos.y * (height / 2 - margin)
+      };
+    }
+
+    function nodeColor(node) {
+      if (node.iso === 'USA') return data.colors.usa;
+      return data.colors[node.status] || data.colors.disconnected;
+    }
+
+    function shortNum(value) {
+      if (value === null || value === undefined || Number.isNaN(value)) return 'NA';
+      return Math.abs(value) >= 10 ? value.toFixed(1) : value.toFixed(2);
+    }
+
+    function render(frameIndex) {
+      const frame = data.frames[frameIndex];
+      const coord = {};
+      frame.nodes.forEach(node => {
+        coord[node.iso] = project(data.positions[node.iso]);
+      });
+
+      const edgeMarkup = frame.edges.map(edge => {
+        const a = coord[edge[0]];
+        const b = coord[edge[1]];
+        return `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${data.colors.edge}" stroke-width="1.1" stroke-opacity="0.42" />`;
+      }).join('');
+
+      const nodeMarkup = frame.nodes.map(node => {
+        const p = coord[node.iso];
+        const r = Math.max(4, Math.sqrt(node.size) * 0.68);
+        const label = labelIsos.has(node.iso) || node.iso === 'USA';
+        const title = `${node.iso} | dist_USA: ${node.dist_USA ?? 'NA'} | incloseness: ${shortNum(node.incloseness)} | beta_12m: ${shortNum(node.beta_12m)}`;
+        return `
+          <g>
+            <circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${nodeColor(node)}" stroke="white" stroke-width="0.8">
+              <title>${title}</title>
+            </circle>
+            ${label ? `<text x="${p.x}" y="${p.y - r - 4}" text-anchor="middle" font-size="10" fill="#243447">${node.iso}</text>` : ''}
+          </g>
+        `;
+      }).join('');
+
+      svg.innerHTML = `
+        <rect x="0" y="0" width="${width}" height="${height}" fill="transparent"></rect>
+        ${edgeMarkup}
+        ${nodeMarkup}
+      `;
+
+      slider.value = frameIndex;
+      sliderLabel.textContent = frame.label;
+      dateLabel.textContent = frame.label;
+      statDirect.textContent = frame.summary.direct;
+      statIndirect.textContent = frame.summary.indirect;
+      statConnected.textContent = frame.summary.connected;
+      statEdges.textContent = frame.summary.edges;
+    }
+
+    function togglePlay() {
+      if (playing) {
+        clearInterval(timer);
+        playing = false;
+        playBtn.textContent = 'Play';
+        return;
+      }
+      playing = true;
+      playBtn.textContent = 'Pause';
+      timer = setInterval(() => {
+        const next = (Number(slider.value) + 1) % data.frames.length;
+        render(next);
+      }, 220);
+    }
+
+    slider.addEventListener('input', e => {
+      if (data) render(Number(e.target.value));
+    });
+    playBtn.addEventListener('click', () => {
+      if (data) togglePlay();
+    });
+
+    fetch('network_animation_data.json')
+      .then(response => response.json())
+      .then(payload => {
+        data = payload;
+        slider.max = String(data.frames.length - 1);
+        render(0);
+      })
+      .catch(err => {
+        dateLabel.textContent = 'Load error';
+        sliderLabel.textContent = 'Could not load animation data.';
+        svg.innerHTML = `<text x="50%" y="50%" text-anchor="middle" fill="#52606d" font-size="18">Could not load animation data.</text>`;
+        console.error(err);
+      });
+  </script>
+</body>
+</html>

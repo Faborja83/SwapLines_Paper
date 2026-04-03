@@ -15,6 +15,7 @@ The repository includes two communication assets built from the USD swap-line ne
 
 - Static paper figure: `analysis/network_visuals/paper_network_snapshots.png`
 - Interactive GitHub view: `analysis/network_visuals/github_network_animation.html`
+- GitHub Pages animation entry point: `docs/index.html`
 
 ### Static Snapshot Figure
 
@@ -23,6 +24,8 @@ The repository includes two communication assets built from the USD swap-line ne
 ### Interactive View
 
 Open `analysis/network_visuals/github_network_animation.html` in a browser to explore the time-varying USD swap-line network from 2000 to 2025.
+
+For a hosted version, enable GitHub Pages from the `docs/` folder and open the published site entry point at `docs/index.html`.
 
 ## Key Files
 
