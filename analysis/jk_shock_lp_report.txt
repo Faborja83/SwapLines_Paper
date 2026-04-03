@@ -1,0 +1,78 @@
+========================================================================
+JK SHOCK-IDENTIFIED LOCAL PROJECTIONS - REPORT
+Liquidity Lines and the Global Financial Cycle
+========================================================================
+
+Design:
+  y_{i,t+h} = r_{i,t+h} - r_{i,t-1}
+            = alpha_i + gamma_t
+            + beta_h  * (shock_t x direct_now_{i,t})
+            + theta_h * (shock_t x indirect_now_{i,t})
+            + phi_h   * r_{i,t-1}
+            + eps_{i,t+h}
+
+Sample restrictions:
+  - Countries with usable monthly short-rate data
+  - Excludes CAN, MEX, USA, and EA
+  - direct_now = 1 if dist_USA == 1
+  - indirect_now = 1 if dist_USA >= 2
+
+Base sample countries: 23
+Base sample rows: 6,765
+Rows with direct Fed access: 1,246
+Rows with indirect network access: 2,415
+
+------------------------------------------------------------------------
+MP_pm: Monetary-policy shock (path-factor decomposition)
+  h     direct   t(dir)    indirect   t(ind)       n
+------------------------------------------------------------------------
+  0     -1.861    -0.65      -4.823    -1.28    6742
+  1     -1.059    -0.38      -2.867    -0.92    6719
+  3     -3.929    -0.86      -5.504    -1.13    6673
+  6     -5.367    -1.08      -5.206    -1.10    6604
+ 12     -6.489    -1.08      -3.365    -0.74    6466
+
+------------------------------------------------------------------------
+CBI_pm: Central-bank information shock (path-factor decomposition)
+  h     direct   t(dir)    indirect   t(ind)       n
+------------------------------------------------------------------------
+  0     +5.155    +1.49      -1.252    -0.19    6742
+  1     +4.031    +1.46      -4.598    -0.90    6719
+  3     +2.010    +0.37      -3.726    -0.45    6673
+  6     -7.758    -0.91      -9.315    -1.22    6604
+ 12     -7.974    -1.09      -7.711    -1.11    6466
+
+------------------------------------------------------------------------
+MP_median: Monetary-policy shock (median decomposition)
+  h     direct   t(dir)    indirect   t(ind)       n
+------------------------------------------------------------------------
+  0     -1.981    -0.73      -4.805    -1.53    6742
+  1     -1.121    -0.43      -2.805    -1.04    6719
+  3     -4.038    -0.93      -5.352    -1.28    6673
+  6     -6.045    -1.21      -5.219    -1.24    6604
+ 12     -7.688    -1.26      -3.724    -0.95    6466
+
+------------------------------------------------------------------------
+CBI_median: Central-bank information shock (median decomposition)
+  h     direct   t(dir)    indirect   t(ind)       n
+------------------------------------------------------------------------
+  0     +3.673    +2.26      +0.581    +0.19    6742
+  1     +2.497    +2.33      -0.786    -0.41    6719
+  3     +2.593    +1.50      -0.125    -0.04    6673
+  6     +1.261    +0.62      -0.972    -0.31    6604
+ 12     +1.859    +0.82      +0.448    +0.17    6466
+
+------------------------------------------------------------------------
+Editorial readout
+------------------------------------------------------------------------
+Monetary-policy components (MP_pm, MP_median) are directionally negative for direct-access countries at many horizons, but the estimates remain too imprecise to strengthen the paper's causal story.
+Strongest direct monetary-policy coefficient: MP_median at h=12, coef=-7.688, t=-1.26.
+Information-shock components are a warning sign rather than a confirmation: the direct coefficient turns positive on impact for the median decomposition, which looks more like information effects than clean liquidity insurance.
+Strongest direct information-shock coefficient: CBI_median at h=2, coef=+3.060, t=+2.33.
+No short-horizon monetary-policy interaction reaches conventional statistical significance in the absorber direction.
+At least one short-horizon information-shock interaction is positive and statistically significant for direct-access countries.
+
+Recommendation:
+Keep the JK shock design out of the main draft for now. Revisit it only after tightening the design with cleaner outcome construction, CIP-basis controls, or a narrower event sample.
+
+Saved results: C:\Users\Faborja\Downloads\SwapLines_Paper\analysis\jk_shock_lp_results.csv

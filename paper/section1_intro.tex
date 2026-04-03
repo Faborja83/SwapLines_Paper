@@ -1,0 +1,110 @@
+% ============================================================
+% Introduction
+% ============================================================
+
+\section{Introduction}
+\label{sec:intro}
+
+Do central bank swap lines insulate recipient economies from US
+monetary conditions, or do they instead reinforce cross-border monetary
+co-movement? This paper studies that question using the
+Bahaj--Fuchs--Reis monthly network panel combined with country-level
+short-term interest rates from 2000--2025. Our benchmark empirical
+design is a staggered difference-in-differences specification in which
+treatment is first activation of a direct Federal Reserve swap line,
+and our main outcome is a rolling measure of bilateral short-rate
+co-movement with the United States. We find no statistically detectable
+average effect of direct activation on bilateral monetary co-movement.
+
+This question belongs to the broader debate on the global financial
+cycle and the scope for monetary autonomy \citep{Rey2015}. A swap line
+can relax dollar-funding stress and therefore buffer financial
+conditions in recipient economies, but it can also bind those economies
+more tightly to a dollar-centered liquidity network. The key empirical
+challenge is to distinguish direct bilateral effects from wider network
+dynamics. We address that challenge in two steps: first with a
+transparent direct-line benchmark, and second with reduced-form local
+projections that allow co-movement to vary with network structure over
+time.
+
+This paper studies the question using the Bahaj--Fuchs--Reis monthly
+network panel and a matched panel of country short-term interest rates
+from 2000--2025. Our main outcome is the rolling 12-month slope from a
+regression of changes in country $i$'s short rate on changes in the US
+rate, denoted $\hat{\beta}_{i,t}$. Higher values of $\hat{\beta}_{i,t}$
+mean tighter bilateral co-movement with the US cycle; lower values mean
+greater monetary autonomy.
+
+Closest to our empirical setting, \citet{BahajReis2022} study swap
+lines as an international lender-of-last-resort facility and focus on
+bank funding and asset-price channels. We instead ask whether the same
+institution changes cross-country short-rate co-movement, which we
+interpret as a price-based measure of monetary autonomy.
+
+This difference in question leads to a difference in evidence and
+contribution. \citet{BahajReis2022} show that swap lines are effective
+at easing dollar-funding stress: they compress deviations from covered
+interest parity, shift portfolio demand toward dollar assets, and
+support asset prices. Our paper asks whether those same arrangements
+also alter the transmission of US monetary conditions across countries.
+To answer that question, we move from high-frequency funding-market
+outcomes to a monthly panel of bilateral monetary co-movement, and from
+changes in swap-line terms to the activation of direct lines and the
+surrounding network structure. The contribution is therefore not to
+revisit whether swap lines provide international liquidity, but to test
+whether that liquidity provision translates into changes in monetary
+autonomy and network-wide transmission.
+
+\paragraph{Main findings.}
+Two results are strong enough to anchor the paper.
+
+\textbf{Result 1 (Direct-line benchmark).}
+Using the staggered difference-in-differences estimator of
+\citet{CallawaySantAnna2021}, we find that first activation of a
+direct Federal Reserve swap line has no statistically detectable average
+effect on bilateral short-rate co-movement
+($\widehat{\mathrm{ATT}} = 1.38$, $SE = 1.89$, $t = 0.73$). The event
+study shows no meaningful pre-trend; the largest pre-treatment absolute
+$t$-statistic is 0.95. This null is the
+paper's cleanest causal benchmark.
+
+\textbf{Result 2 (Reduced-form network dynamics).}
+Country-level neutrality does not imply network neutrality. In a
+reduced-form local-projection specification following
+\citet{Jorda2005}, with country and time effects, the direct activation
+coefficient remains close to zero at all horizons, while the spatial lag
+traces a three-phase pattern:
+absorption on impact ($\hat{\rho}_0 = -3.47$), propagation over roughly
+four to twelve months ($\hat{\rho}_h > 0$), and reversion at longer
+horizons ($\hat{\rho}_h < 0$ from about month 17 onward). We view this
+pattern as disciplined evidence on dynamic co-movement within the
+network, not as a fully identified peer-effects estimate.
+
+\paragraph{Scope.}
+Two extensions remain outside the paper's central claims. The first is
+the generosity split between unlimited and capped lines. That contrast
+is theoretically interesting, but the available heterogeneity cut is
+too sensitive to classification choices to anchor the main empirical
+argument. The second is a stronger causal interpretation of the spatial
+lag. The local projections reveal a stable network pattern, but the
+spatial-lag term is not by itself a fully identified peer-effects
+parameter. The paper therefore centers the modern monthly panel, the
+direct-line benchmark, and the reduced-form network dynamics.
+
+\paragraph{Contribution.}
+The paper makes two disciplined contributions. First, it provides a
+transparent benchmark estimate for the average effect of direct Federal
+Reserve swap lines on bilateral monetary co-movement. Second, it shows
+that even when the direct bilateral effect is close to zero, network
+position and network-wide dynamics may still shape the timing of
+co-movement. The theory in Section~\ref{sec:theory} is useful precisely
+because it helps separate these two objects: a null direct effect is
+fully compatible with richer dynamics in the surrounding liquidity
+network.
+
+\paragraph{Roadmap.}
+Section~\ref{sec:theory} develops the conceptual framework.
+Section~\ref{sec:data} describes the panel construction.
+Section~\ref{sec:results} presents the direct-line benchmark and the
+reduced-form network evidence.
+Section~\ref{sec:conclusion} concludes.

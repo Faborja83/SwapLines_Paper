@@ -1,0 +1,172 @@
+========================================================================
+PANEL BUILD VALIDATION REPORT
+Liquidity Lines and the Global Financial Cycle
+Generated: panel_build.py
+========================================================================
+
+─── 1. NETWORK PANEL ────────────────────────────────────────────────
+  Network countries  : 74
+  YM range           : 2000-01 – 2025-12
+  Total obs (network): 23,088
+
+─── 2. INTEREST RATE COVERAGE ──────────────────────────────────────
+  Countries with any rate data : 27
+  Countries with 0 rate data   : 47
+
+  Coverage by country (months with data / 312):
+    AFG   :   0/312  
+    ALB   :   0/312  
+    AND   :   0/312  
+    ARE   :   0/312  
+    ARG   :   0/312  
+    ARM   :   0/312  
+    AUS   : 312/312  ###############################
+    BGD   :   0/312  
+    BGR   :   0/312  
+    BLR   :   0/312  
+    BRA   : 311/312  ###############################
+    BRN   :   0/312  
+    BTN   :   0/312  
+    CAN   : 312/312  ###############################
+    CHE   : 312/312  ###############################
+    CHL   : 308/312  ##############################
+    CHN   : 312/312  ###############################
+    COL   :   0/312  
+    DNK   : 312/312  ###############################
+    EA    : 312/312  ###############################
+    EGY   :   0/312  
+    EST   :   0/312  
+    ETH   :   0/312  
+    GBR   : 312/312  ###############################
+    GHA   :   0/312  
+    HKG   : 288/312  ############################
+    HRV   :   0/312  
+    HUN   : 310/312  ###############################
+    IDN   : 312/312  ###############################
+    IND   : 171/312  #################
+    ISL   : 312/312  ###############################
+    JPN   : 286/312  ############################
+    KAZ   :   0/312  
+    KHM   :   0/312  
+    KOR   : 312/312  ###############################
+    LAO   :   0/312  
+    LKA   :   0/312  
+    LVA   :   0/312  
+    MAC   :   0/312  
+    MAR   :   0/312  
+    MDV   :   0/312  
+    MEX   : 312/312  ###############################
+    MKD   :   0/312  
+    MMR   :   0/312  
+    MNE   :   0/312  
+    MNG   :   0/312  
+    MUS   :   0/312  
+    MYS   :   0/312  
+    NGA   :   0/312  
+    NOR   : 312/312  ###############################
+    NPL   :   0/312  
+    NZL   : 312/312  ###############################
+    PAK   :   0/312  
+    PHL   :   0/312  
+    POL   : 312/312  ###############################
+    QAT   :   0/312  
+    ROU   :   0/312  
+    RUS   : 309/312  ##############################
+    SAU   : 107/312  ##########
+    SGP   : 312/312  ###############################
+    SMR   :   0/312  
+    SRB   :   0/312  
+    SUR   :   0/312  
+    SWE   : 312/312  ###############################
+    THA   :   0/312  
+    TJK   :   0/312  
+    TUR   : 307/312  ##############################
+    UKR   :   0/312  
+    USA   : 312/312  ###############################
+    UZB   :   0/312  
+    VNM   :   0/312  
+    XKX   :   0/312  
+    ZAF   : 312/312  ###############################
+    ZWE   :   0/312  
+
+─── 3. TREATMENT INDICATORS ─────────────────────────────────────────
+  Switcher countries  (ever dist_USA=1, not always): 18
+  Always-treated      (treated from 2000-01)       : 2
+  Never-treated                                     : 54
+  Total treated obs   (treated_now==1)              : 2,291
+
+  Cohort breakdown (first_treat_ym → countries):
+    G=  -1  [always-treated ]: ['CAN', 'MEX']
+    G=   0  [never-treated  ]: ['AFG', 'ALB', 'AND', 'ARE', 'ARG', 'ARM', 'BGD', 'BGR', 'BLR', 'BRN', 'BTN', 'CHN', 'EGY', 'EST', 'ETH', 'HRV', 'HUN', 'IND', 'ISL', 'KAZ', 'KHM', 'LAO', 'LVA', 'MAC', 'MAR', 'MDV', 'MKD', 'MMR', 'MNE', 'MNG', 'MUS', 'MYS', 'NGA', 'NPL', 'PAK', 'PHL', 'POL', 'QAT', 'ROU', 'RUS', 'SAU', 'SMR', 'SRB', 'SUR', 'THA', 'TJK', 'TUR', 'UKR', 'USA', 'UZB', 'VNM', 'XKX', 'ZAF', 'ZWE']
+    G=  21  [2001-09        ]: ['EA', 'GBR']
+    G=  96  [2007-12        ]: ['CHE']
+    G= 105  [2008-09        ]: ['AUS', 'DNK', 'JPN', 'NOR', 'SWE']
+    G= 106  [2008-10        ]: ['BRA', 'KOR', 'NZL', 'SGP']
+    G= 244  [2020-04        ]: ['COL', 'HKG', 'IDN']
+    G= 245  [2020-05        ]: ['GHA']
+    G= 246  [2020-06        ]: ['CHL', 'LKA']
+
+─── 4. ROLLING BETA COVERAGE ───────────────────────────────────────
+  beta_12m valid obs : 7,814
+  beta_24m valid obs : 7,824
+
+─── 5. MATCHED PANEL (rate + network) ───────────────────────────────
+  Countries matched   : 26
+  Matched obs         : 4,814
+  Matched ISOs        : ['AUS', 'BRA', 'CAN', 'CHE', 'CHL', 'CHN', 'DNK', 'EA', 'GBR', 'HKG', 'HUN', 'IDN', 'IND', 'ISL', 'JPN', 'KOR', 'MEX', 'NOR', 'NZL', 'POL', 'RUS', 'SGP', 'SWE', 'TUR', 'USA', 'ZAF']
+
+─── 6. SWITCHERS WITH RATE DATA ─────────────────────────────────────
+    AUS    (first treated 2008-09): 312/312 rate obs
+    BRA    (first treated 2008-10): 311/312 rate obs
+    CHE    (first treated 2007-12): 312/312 rate obs
+    CHL    (first treated 2020-06): 308/312 rate obs
+    COL    (first treated 2020-04): NO RATE DATA
+    DNK    (first treated 2008-09): 312/312 rate obs
+    EA     (first treated 2001-09): 312/312 rate obs
+    GBR    (first treated 2001-09): 312/312 rate obs
+    GHA    (first treated 2020-05): NO RATE DATA
+    HKG    (first treated 2020-04): 288/312 rate obs
+    IDN    (first treated 2020-04): 312/312 rate obs
+    JPN    (first treated 2008-09): 286/312 rate obs
+    KOR    (first treated 2008-10): 312/312 rate obs
+    LKA    (first treated 2020-06): NO RATE DATA
+    NOR    (first treated 2008-09): 312/312 rate obs
+    NZL    (first treated 2008-10): 312/312 rate obs
+    SGP    (first treated 2008-10): 312/312 rate obs
+    SWE    (first treated 2008-09): 312/312 rate obs
+
+─── 7. KEY WARNINGS / BLOCKERS ─────────────────────────────────────
+  [BLOCKER] Switchers with NO rate data: ['LKA', 'COL', 'GHA']
+  → These cannot contribute to DiD identification.
+  → Priority: SGP, HKG — see rates_manual_download_guide.md
+  [NOTE] Always-treated with rates (excluded from DiD): ['CAN', 'MEX']
+         These can be used as robustness / placebo checks.
+
+─── 8. CS-DiD IDENTIFICATION SUMMARY ───────────────────────────────
+  Callaway-Sant'Anna (2021) staggered DiD requires:
+  (a) Multiple cohorts — YES: 6 distinct first-treat dates
+  (b) Clean controls   — YES: large never-treated group
+  (c) Parallel trends  — to be tested with pre-treatment β
+
+  Effective DiD sample (switchers with rate data):
+    EA: G=21 [2001-09]
+    GBR: G=21 [2001-09]
+    CHE: G=96 [2007-12]
+    AUS: G=105 [2008-09]
+    DNK: G=105 [2008-09]
+    JPN: G=105 [2008-09]
+    NOR: G=105 [2008-09]
+    SWE: G=105 [2008-09]
+    BRA: G=106 [2008-10]
+    NZL: G=106 [2008-10]
+    SGP: G=106 [2008-10]
+    KOR: G=106 [2008-10]
+    IDN: G=244 [2020-04]
+    HKG: G=244 [2020-04]
+    CHL: G=246 [2020-06]
+
+========================================================================
+Files written:
+  C:\Users\Faborja\Downloads\SwapLines_Paper\analysis\panel_master.csv
+  C:\Users\Faborja\Downloads\SwapLines_Paper\analysis\panel_matched.csv
+========================================================================

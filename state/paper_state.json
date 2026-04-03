@@ -1,0 +1,215 @@
+{
+  "framework": "academic-workflow",
+  "paper_title": "Liquidity Lines and the Global Financial Cycle: Shock Absorbers or Shock Transmitters?",
+  "target_journals": [
+    "AER",
+    "QJE",
+    "JME",
+    "JEEA"
+  ],
+  "current_mode": "full_paper_workflow",
+  "quality_score": null,
+  "submission_ready": false,
+  "stage": "circulation-draft-bibliography-resolved",
+  "authors": [
+    {
+      "name": "Francisco Borja Aviles",
+      "affiliation": "Universidad San Francisco de Quito",
+      "expertise": [
+        "monetary economics",
+        "financial crises",
+        "monetary production theory"
+      ]
+    },
+    {
+      "name": "Dunia Lopez-Pintado (potential)",
+      "affiliation": "TBD",
+      "expertise": [
+        "network contagion",
+        "diffusion theory",
+        "game theory on networks"
+      ]
+    }
+  ],
+  "theoretical_foundations": [
+    "Brunnermeier-Niepelt (2019) liquidity kernel and equivalence theorem",
+    "Lopez-Pintado (2008) diffusion in complex networks"
+  ],
+  "datasets": {
+    "primary": {
+      "name": "Global Network of Liquidity Lines (Bahaj, Fuchs & Reis 2024)",
+      "location": "C:\\Users\\Faborja\\Downloads\\Datasets\\Dataset on the Global Network of Liquidity Lines\\web-lines-main\\web-lines-main",
+      "status": "loaded_and_cleaned",
+      "notes": "country_ID=33 (MAR) corrupted ISO issue fixed in panel_build.py",
+      "files": [
+        "network_bilateral2025_USA.csv",
+        "liquidity_lines_0126.csv"
+      ],
+      "summary": "74 countries in cleaned monthly panel, 312 months, 23,088 country-month observations"
+    },
+    "interest_rates": {
+      "name": "Monthly short-rate panel",
+      "file": "analysis/rates_long_full.csv",
+      "status": "collected_for_core_sample",
+      "coverage": "27 countries with any rate data; 26 countries in matched panel",
+      "remaining_direct_switchers_missing": [
+        "COL",
+        "GHA",
+        "LKA"
+      ],
+      "notes": "SGP and HKG are now included in the matched panel"
+    },
+    "panel_master": {
+      "name": "Merged panel for modern empirics",
+      "file": "analysis/panel_master.csv",
+      "status": "built",
+      "rows": 23088,
+      "matched_rows": 4814,
+      "notes": "Core estimation sample excludes CAN, MEX, and EA in the benchmark DiD"
+    },
+    "shock_series": {
+      "name": "Jarocinski-Karadi monthly surprises",
+      "files": [
+        "analysis/jk_shocks_monthly.csv",
+        "analysis/jk_shocks_panel.csv"
+      ],
+      "status": "tested_preliminarily_not_promoted",
+      "notes": "Preliminary surprise-based LPs are documented in analysis/jk_shock_lp_report.txt and do not yet earn a place in the main draft."
+    },
+    "supplementary": {
+      "name": "Inflation Disasters from Options",
+      "location": "C:\\Users\\Faborja\\Downloads\\Datasets\\Probabilities of Inflation Disasters from Options Prices",
+      "status": "readable",
+      "notes": "USwestimates.dta and EZwestimates.dta open successfully with pandas.read_stata()"
+    }
+  },
+  "main_results": {
+    "design1_csdid": {
+      "status": "core_benchmark_complete",
+      "authoritative_script": "analysis/cs_did.py",
+      "estimator": "Callaway-Sant'Anna (2021) staggered DiD",
+      "outcome": "beta_12m (rolling 12-month OLS of country rate on US rate)",
+      "treatment": "first direct Federal Reserve swap line activation",
+      "sample": "14 direct switchers across 6 cohorts after excluding CAN, MEX, and EA",
+      "ATT": 1.3846,
+      "SE": 1.8923,
+      "t_stat": 0.73,
+      "pre_trend_max_t": 0.95,
+      "interpretation": "No statistically detectable average direct effect on bilateral co-movement"
+    },
+    "design_lp_network": {
+      "status": "reduced_form_complete",
+      "authoritative_script": "analysis/lp_network.py",
+      "direct_effect_summary": "delta_h near zero at all horizons",
+      "distance_interaction_summary": "theta_h negative but imprecise",
+      "spatial_lag_summary": "rho_h negative on impact, positive at medium horizons, negative again after month 17",
+      "interpretation": "Reduced-form network dynamics retained, but not framed as a standalone causal claim"
+    },
+    "design_jk_shock_lp": {
+      "status": "tested_not_promoted",
+      "authoritative_script": "analysis/jk_shock_lp.py",
+      "outcome": "cumulative change in country 3-month rate from t-1 to t+h",
+      "sample": "23 countries with usable rates after excluding CAN, MEX, USA, and EA",
+      "finding": "Monetary-policy components are directionally negative for direct-access countries but imprecise; the information component is positive on impact for the median decomposition.",
+      "decision": "Keep out of the main draft until a tighter specification is available."
+    }
+  },
+  "learning_signals": [
+    {
+      "type": "FINDING",
+      "message": "Benchmark direct-line DiD remains aligned to cs_did.py: ATT = +1.3846, SE = 1.8923, t = 0.73.",
+      "date": "2026-04-03",
+      "addressed": true
+    },
+    {
+      "type": "FINDING",
+      "message": "Spatial-lag local projection retained as reduced-form evidence: immediate absorption, medium-horizon propagation, long-run reversion.",
+      "date": "2026-04-03",
+      "addressed": true
+    },
+    {
+      "type": "RESOLUTION",
+      "message": "Bibliography consolidated and BibTeX resolves in the validation build.",
+      "date": "2026-04-03",
+      "addressed": true
+    },
+    {
+      "type": "DECISION",
+      "message": "JK surprise-based local projections were tested and intentionally kept out of the main draft because they do not yet strengthen the identification story.",
+      "date": "2026-04-03",
+      "addressed": true
+    },
+    {
+      "type": "DECISION",
+      "message": "Headline capped-vs-unlimited claim removed from main narrative because the current heterogeneity cut is too fragile.",
+      "date": "2026-04-03",
+      "addressed": true
+    },
+    {
+      "type": "DECISION",
+      "message": "Historical template removed from main draft until GloCoBank can be integrated.",
+      "date": "2026-04-03",
+      "addressed": true
+    },
+    {
+      "type": "INFO",
+      "message": "Inflation-disaster Stata files are readable; format is no longer a blocker.",
+      "date": "2026-04-03",
+      "addressed": true
+    }
+  ],
+  "completion_checklist": {
+    "requirements_spec": true,
+    "literature_review": true,
+    "theory_model_outline": true,
+    "theory_model_formal": true,
+    "data_descriptive": true,
+    "data_collection_rates": true,
+    "panel_built": true,
+    "empirics_design1_did": true,
+    "empirics_design2_lp": true,
+    "empirics_design3_network": true,
+    "empirics_design4_disasters": false,
+    "paper_draft": true,
+    "paper_compiles": true,
+    "quality_gate_passed": true
+  },
+  "files_produced": {
+    "section1_intro": "paper/section1_intro.tex",
+    "section2_theory": "paper/section2_theory.tex",
+    "section4_data": "paper/section4_data.tex",
+    "section5_results": "paper/section5_results.tex",
+    "section7_conclusion": "paper/section7_conclusion.tex",
+    "main_tex": "paper/main.tex",
+    "bibliography": "paper/swaplines.bib",
+    "data_summary": "analysis/data_descriptive_summary.md",
+    "literature_review": "analysis/literature_review.md",
+    "blocked_items": "quality_reports/blocked_items_report.md",
+    "requirements_spec": "state/requirements_spec.md",
+    "download_rates": "analysis/download_rates.py",
+    "download_rates_bis": "analysis/download_rates_bis.py",
+    "rates_long": "analysis/rates_long_full.csv",
+    "panel_build": "analysis/panel_build.py",
+    "panel_master": "analysis/panel_master.csv",
+    "panel_matched": "analysis/panel_matched.csv",
+    "validation_report": "analysis/validation_report.txt",
+    "cs_did_script": "analysis/cs_did.py",
+    "cs_did_report": "analysis/cs_did_report.txt",
+    "lp_script": "analysis/lp_network.py",
+    "lp_report": "analysis/lp_report.txt",
+    "jk_monthly": "analysis/jk_shocks_monthly.csv",
+    "jk_panel": "analysis/jk_shocks_panel.csv",
+    "jk_shock_script": "analysis/jk_shock_lp.py",
+    "jk_shock_results": "analysis/jk_shock_lp_results.csv",
+    "jk_shock_report": "analysis/jk_shock_lp_report.txt"
+  },
+  "next_session_priorities": [
+    "1. Decide whether to circulate the trimmed core draft immediately.",
+    "2. Attempt recovery of COL, GHA, and LKA short-rate series.",
+    "3. Reopen the JK-shock design only with a tighter specification, likely including CIP-basis controls or a narrower event sample.",
+    "4. Convert the inflation-disaster files into an analysis-ready panel.",
+    "5. Revisit appendix-only heterogeneity cuts after the core paper receives feedback."
+  ],
+  "created": "2026-03-31",
+  "last_updated": "2026-04-03"
+}

@@ -1,0 +1,704 @@
+%% ============================================================
+%% Section 2: Theory
+%% Liquidity Lines and the Global Financial Cycle:
+%% Shock Absorbers or Shock Transmitters?
+%% ============================================================
+%% Last updated: 2026-04-01
+%% Compile with: pdflatex or xelatex (no special packages beyond standard)
+%% Required packages (add to main preamble):
+%%   \usepackage{amsmath, amsthm, amssymb, booktabs, array, longtable}
+%% ============================================================
+
+\section{Theory}
+\label{sec:theory}
+
+This section extends the \citet{BrunnermeierNiepelt2019} framework---hereafter
+BN---to a two-country setting with cross-border central bank swap lines. The
+core analytical move is to reinterpret a swap line as a cross-border
+open-market operation (OMO) within the BN equivalence framework, then identify
+the precise conditions under which that operation is \emph{irrelevant} (in the
+BN sense) versus \emph{relevant}. Irrelevance breaks down when the swap line
+alters the cross-border liquidity kernel, yielding four testable predictions.
+
+\medskip\noindent\textbf{Roadmap.}
+Section~\ref{subsec:setup} sets up the two-country model.
+Section~\ref{subsec:swapline_def} defines the swap line as a cross-border OMO.
+Section~\ref{subsec:equivalence} states the equivalence result and
+characterises its failure.
+Section~\ref{subsec:predictions} derives testable predictions.
+Section~\ref{subsec:network} embeds the bilateral mechanism in a network
+diffusion model.
+Section~\ref{subsec:mapping} maps every theoretical object to an observable.
+
+% -----------------------------------------------------------
+\subsection{Setup: Two-Country BN Economy}
+\label{subsec:setup}
+% -----------------------------------------------------------
+
+\paragraph{Agents.}
+There are two countries $k \in \{H, F\}$. Each country $k$ has households
+$h^k$, firms $f^k$, banks $b^k$, and a central bank $c^k$, exactly as in
+BN Section~II.
+
+\paragraph{Preferences and budget constraints.}
+Each household $h^k$ maximises
+\begin{equation}
+    U^{h^k} = \mathbb{E}_0 \sum_{t=0}^{\infty} \beta^t u\!\left(c_t^{h^k}\right)
+    \label{eq:utility}
+\end{equation}
+subject to the budget constraint (BN Eq.~4) and a \emph{domestic} liquidity
+constraint:
+\begin{equation}
+    \mathcal{L}_t^{h^k,k} \geq 0.
+    \label{eq:dom_liquidity}
+\end{equation}
+
+\paragraph{Cross-border holdings.}
+Agents in country $k$ may hold assets denominated in currency $k' \neq k$.
+The portfolio vector $\mathbf{a}_t^{i,k}$ includes domestic assets and
+foreign-currency assets. We denote by $\mathbf{a}_t^{i,k \to k'}$ country-$k$
+agent $i$'s holdings of country-$k'$ assets.
+
+\paragraph{Cross-border liquidity constraint.}
+Foreign banks $b^F$ that engage in international transactions (trade finance,
+USD-denominated lending) face an \emph{additional} liquidity constraint in the
+Home currency:
+\begin{equation}
+    \mathcal{L}_t^{b^F, H} \geq 0,
+    \label{eq:xborder_liquidity}
+\end{equation}
+where $\mathcal{L}_t^{b^F, H}$ depends on $b^F$'s holdings of Home-currency
+liquid assets. This is the critical new object: it captures the empirical
+reality that non-US banks need dollar liquidity for international operations
+but have limited direct access to Federal Reserve facilities.%
+\footnote{The cross-border liquidity constraint~\eqref{eq:xborder_liquidity}
+does not appear in BN, which is a closed economy. This is the minimal
+extension needed to make swap lines non-trivial.}
+
+\paragraph{Frictions on cross-border holdings.}
+Cross-border positions enter the liquidity constraint with a \emph{friction
+wedge} $\phi \in [0,1]$:
+\begin{equation}
+    \mathcal{L}_t^{b^F, H}
+    = \sum_j \ell_j \cdot a_t^{b^F, j \in H\text{-assets}}
+    - \phi \cdot \underbrace{(\text{FX transaction costs, collateral
+    haircuts, timezone/legal frictions})}_{\text{cross-border wedge}}.
+    \label{eq:friction_wedge}
+\end{equation}
+When $\phi = 0$, foreign banks face no additional friction and the
+closed-economy BN result applies country-by-country. When $\phi > 0$,
+cross-border liquidity is scarce and the swap line can be relevant.
+
+\paragraph{Asset pricing.}
+In each country, the BN asset pricing equation (BN Eq.~13) holds:
+\begin{equation}
+    p_t^{j,k}
+    = \mathbb{E}_t\!\left[
+        \mu_{t,t+1}^{h^k}
+        \cdot \Lambda_{t,t+1}^{j,h^k}
+        \cdot \left(p_{t+1}^{j,k} + z_{t+1}^{j,k}\right)
+    \right],
+    \label{eq:asset_pricing}
+\end{equation}
+where the \emph{liquidity kernel} (BN Eq.~14) is:
+\begin{equation}
+    \Lambda_{t,t+1}^{j,h^k}
+    = \frac{
+        1 + \lambda_{t+1}^{h^k} \cdot
+        \dfrac{\partial \mathcal{L}_{t+1}^{h^k}}{\partial a_{t+1}^j}
+    }{
+        1 - \lambda_t^{h^k} \cdot
+        \dfrac{\partial \mathcal{L}_t^{h^k}}{\partial a_t^j}
+    }.
+    \label{eq:liquidity_kernel}
+\end{equation}
+
+\paragraph{Cross-border kernel.}
+For a Home-currency asset $j$ held by a Foreign bank, define the
+\emph{cross-border liquidity kernel}:
+\begin{equation}
+    \Lambda_{t,t+1}^{j, b^F \to H}
+    = \frac{
+        1 + \lambda_{t+1}^{b^F, H} \cdot
+        \dfrac{\partial \mathcal{L}_{t+1}^{b^F, H}}{\partial a_{t+1}^j}
+    }{
+        1 - \lambda_t^{b^F, H} \cdot
+        \dfrac{\partial \mathcal{L}_t^{b^F, H}}{\partial a_t^j}
+    }.
+    \label{eq:xborder_kernel}
+\end{equation}
+This kernel governs the liquidity premium that Foreign banks assign to
+Home-currency assets. It is the object that the swap line modifies, and it
+maps to the empirical pass-through coefficient $\beta_h$.
+
+\paragraph{Shadow price observable.}
+Following BN, the shadow price of the cross-border constraint is related to
+the cross-currency basis:
+\begin{equation}
+    \lambda_t^{b^F, H}
+    = \frac{i^{\mathrm{CIP}}_t - i^{\mathrm{covered}}_t}
+           {1 + i^{\mathrm{CIP}}_t},
+    \label{eq:shadow_price_cip}
+\end{equation}
+where $i^{\mathrm{CIP}}_t$ is the implied dollar rate from covered interest
+parity and $i^{\mathrm{covered}}_t$ is the actual dollar rate obtained in the
+FX swap market. When CIP holds, $\lambda_t^{b^F,H} = 0$ and the constraint
+is slack; CIP deviations signal a binding cross-border constraint.%
+\footnote{BN show $\lambda = i/(1+i)$ for the domestic liquidity constraint.
+Equation~\eqref{eq:shadow_price_cip} maps $\lambda^{b^F,H}$ to the CIP basis,
+connecting BN to \citet{DuTepperVerdelhan2018} and
+\citet{IvashinaScharfsteinStein2015}.}
+
+\medskip
+We state two key definitions:
+
+\begin{definition}[Two-Country BN Economy]
+\label{def:two_country}
+A two-country BN economy is the tuple
+$\mathcal{E} = \bigl\{(h^k, f^k, b^k, c^k,
+\mathcal{L}^k, \mathcal{L}^{k \to k'})_{k \in \{H,F\}}\bigr\}$,
+where $\mathcal{L}^k$ is the domestic liquidity constraint and
+$\mathcal{L}^{k \to k'}$ is the cross-border liquidity constraint.
+\end{definition}
+
+\begin{definition}[Cross-Border Liquidity Constraint]
+\label{def:xborder_constraint}
+The cross-border liquidity constraint is
+$\mathcal{L}_t^{b^F,H} \geq 0$, as in equation~\eqref{eq:xborder_liquidity},
+with friction wedge $\phi \in [0,1]$ as in equation~\eqref{eq:friction_wedge}.
+\end{definition}
+
+% -----------------------------------------------------------
+\subsection{The Swap Line as a Cross-Border OMO}
+\label{subsec:swapline_def}
+% -----------------------------------------------------------
+
+BN Definition~3 characterises an OMO as a set of asset swaps
+$\{\Delta a^{j,i}\}$ across agents. We extend this to a cross-border
+transaction.
+
+\paragraph{BN Definition 3 (OMO), restated.}
+An open-market operation is a set of simultaneous asset trades
+$\{\Delta a_t^{j,i}\}_{j,i}$ conducted by the central bank, where
+$\sum_i \Delta a_t^{j,i} = 0$ for each asset $j$ (market clearing preserved).
+
+\begin{definition}[Cross-Border OMO / Swap Line]
+\label{def:swap_line}
+A swap line activated at date $t$ is a cross-border OMO consisting of the
+following simultaneous transactions:
+\begin{enumerate}
+    \item \textbf{Leg 1 (CB-to-CB).}
+    Home central bank $c^H$ creates Home-currency reserves $\Delta M^H > 0$
+    and transfers them to Foreign central bank $c^F$; simultaneously $c^F$
+    pledges Foreign-currency collateral $\Delta M^F_{\mathrm{collateral}}$
+    to $c^H$:
+    \begin{align*}
+        \Delta a_t^{M^H, c^H} &= -\Delta M^H
+            & &\text{(Home CB lends reserves)}\\
+        \Delta a_t^{M^H, c^F} &= +\Delta M^H
+            & &\text{(Foreign CB receives reserves)}\\
+        \Delta a_t^{M^F, c^F} &= -\Delta M^F_{\mathrm{collateral}}
+            & &\text{(Foreign CB pledges collateral)}\\
+        \Delta a_t^{M^F, c^H} &= +\Delta M^F_{\mathrm{collateral}}
+            & &\text{(Home CB holds collateral)}
+    \end{align*}
+
+    \item \textbf{Leg 2 (CB-to-Banks).}
+    Foreign central bank $c^F$ re-lends the Home-currency reserves to
+    Foreign banks $b^F$ via a domestic facility:
+    \begin{align*}
+        \Delta a_t^{M^H, c^F} &= -\Delta M^H
+            & &\text{(Foreign CB passes through)}\\
+        \Delta a_t^{M^H, b^F} &= +\Delta M^H
+            & &\text{(Foreign banks receive liquidity)}\\
+        \Delta a_t^{D^{b^F}, c^F} &= +\Delta M^H
+            & &\text{(Foreign CB holds claim on banks)}
+    \end{align*}
+
+    \item \textbf{Maturity.}
+    At $t+\tau$, all positions unwind at the pre-agreed exchange rate.
+\end{enumerate}
+\end{definition}
+
+\paragraph{Mapping to BN notation.}
+The net effect on Foreign banks is:
+$\Delta a_t^{M^H, b^F} = +\Delta M^H$ (they gain a Home-currency liquid
+asset) and $\Delta a_t^{D^{b^F}, c^F} = +\Delta M^H$ (they incur a liability
+to the Foreign CB). This is exactly a BN-style OMO---a swap of money for
+deposits---conducted \emph{across the border}. The critical difference: the
+asset gained ($M^H$) enters the \emph{cross-border} constraint
+$\mathcal{L}^{b^F,H}$, not the domestic constraint $\mathcal{L}^{b^F,F}$.
+
+\paragraph{Unlimited vs.\ capped lines.}
+An \emph{unlimited} swap line sets $\Delta M^H$ endogenously; the Foreign
+CB can draw any amount, and the constraint $\mathcal{L}^{b^F,H} \geq 0$ can
+be fully relaxed. A \emph{capped} line imposes $\Delta M^H \leq \bar{M}$;
+the constraint may remain binding if $\bar{M}$ is insufficient.
+
+\begin{lemma}[Swap Line as OMO]
+\label{lem:swap_as_omo}
+A swap line $(\Delta M^H, \Delta M^F_{\mathrm{collateral}}, \tau)$ is a
+cross-border open-market operation in the sense of BN Definition~3, with
+the modification that it alters the cross-border liquidity constraint
+$\mathcal{L}^{b^F,H}$ rather than a domestic constraint.
+\end{lemma}
+
+% -----------------------------------------------------------
+\subsection{Equivalence Conditions for Swap Lines}
+\label{subsec:equivalence}
+% -----------------------------------------------------------
+
+\paragraph{BN Theorem 1, restated.}
+An OMO is irrelevant if it is simultaneously:
+\begin{enumerate}[(a)]
+    \item \textbf{Wealth neutral}: no agent's financial wealth changes;
+    \item \textbf{Liquidity neutral}: for every agent $i$ and date $t$,
+    the liquidity constraint values $\mathcal{L}_t^i$ and
+    $\mathcal{L}_{t+1}^i$ are unchanged; and
+    \item \textbf{Span neutral}: the set of attainable portfolios is
+    unchanged.
+\end{enumerate}
+
+\paragraph{Application to swap lines.}
+Consider the swap line $(\Delta M^H, \Delta M^F_{\mathrm{collateral}}, \tau)$.
+
+\smallskip
+\noindent\textit{Condition (a): Wealth neutrality.}
+The swap line is a collateralised transaction at market terms. If the
+exchange rate used for the collateral leg is the market rate and the
+interest rate charged on the draw is the Home policy rate (as in actual
+Federal Reserve swap lines), no agent's net financial wealth changes.
+\textbf{Wealth neutrality holds generically.}
+
+\smallskip
+\noindent\textit{Condition (c): Span neutrality.}
+The swap line does not introduce a new asset class; it merely redistributes
+existing Home-currency reserves. \textbf{Span neutrality holds generically.}
+
+\smallskip
+\noindent\textit{Condition (b): Liquidity neutrality.}
+\textbf{This is where equivalence breaks.} The swap line changes the
+cross-border liquidity constraint:
+\begin{equation}
+    \Delta \mathcal{L}_t^{b^F, H}
+    = \frac{\partial \mathcal{L}_t^{b^F,H}}{\partial a_t^{M^H, b^F}}
+      \cdot \Delta M^H > 0.
+    \label{eq:liquidity_change}
+\end{equation}
+If $\mathcal{L}_t^{b^F,H}$ was binding before the swap line (i.e.\
+$\lambda_t^{b^F,H} > 0$), relaxing it changes the cross-border liquidity
+kernel:
+\begin{equation}
+    \Delta \Lambda_{t,t+1}^{j, b^F \to H} \neq 0
+    \quad \text{when} \quad \lambda_t^{b^F,H} > 0.
+    \label{eq:kernel_change}
+\end{equation}
+\textbf{Liquidity neutrality fails when and only when the cross-border
+constraint is binding.}
+
+\begin{proposition}[Swap Line Irrelevance]
+\label{prop:irrelevance}
+A swap line $(\Delta M^H, \Delta M^F_{\mathrm{collateral}}, \tau)$ is
+irrelevant in the BN sense if and only if the cross-border liquidity
+constraint $\mathcal{L}_t^{b^F,H} \geq 0$ is non-binding at all dates
+$t, \ldots, t+\tau$---i.e., $\lambda_s^{b^F,H} = 0$ for all
+$s \in [t, t+\tau]$.
+\end{proposition}
+
+\begin{proof}
+Wealth and span neutrality hold generically (see above). Liquidity
+neutrality holds if and only if
+$\Delta \mathcal{L}_s^{b^F,H}$ does not change the constraint value, which
+requires $\lambda_s^{b^F,H} = 0$ (constraint slack). When slack, relaxing
+the constraint further has no effect on any agent's optimisation. Apply
+BN Theorem~1. \qed
+\end{proof}
+
+\begin{corollary}[Swap Line Relevance]
+\label{cor:relevance}
+When $\lambda_t^{b^F,H} > 0$ (binding cross-border constraint), the swap
+line:
+\begin{enumerate}[(i)]
+    \item reduces $\lambda_t^{b^F,H}$, lowering the shadow price of
+    cross-border liquidity;
+    \item reduces $\Lambda_{t,t+1}^{j, b^F \to H}$ for Home-currency assets
+    held by Foreign banks;
+    \item reduces the liquidity premium $LP^{j,F \to H}$ on Home-currency
+    assets in Foreign markets; and
+    \item reduces the pass-through of Home interest rate shocks to Foreign
+    interest rates (the \emph{absorption} channel).
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}
+The mechanism underlying Corollary~\ref{cor:relevance}(iv) is as follows.
+In the absence of the swap line, a Home rate hike increases the return
+required on Home-currency liquid assets. Foreign banks, facing a binding
+$\mathcal{L}^{b^F,H}$, must raise their domestic lending rates to maintain
+their Home-currency liquidity buffer---this is the \emph{transmission}
+channel. The swap line, by relaxing $\mathcal{L}^{b^F,H}$, breaks this
+link---this is the \emph{absorption} channel.
+\end{remark}
+
+\begin{proposition}[Unlimited vs.\ Capped Lines]
+\label{prop:unlimited_capped}
+Let $\bar{\lambda}_t^{b^F,H}$ denote the pre-swap shadow price.
+\begin{enumerate}[(i)]
+    \item An \emph{unlimited} swap line sets $\lambda_t^{b^F,H} = 0$,
+    fully relaxing the constraint. The cross-border liquidity kernel
+    collapses to $\Lambda^{j, b^F \to H} = 1$, and pass-through is
+    identical to a world without cross-border friction ($\phi = 0$).
+
+    \item A \emph{capped} swap line at $\bar{M}$ sets
+    $\lambda_t^{b^F,H} = \max\!\bigl\{0,\; \bar{\lambda}_t^{b^F,H} -
+    g(\bar{M})\bigr\}$, where $g(\cdot)$ is increasing.
+    Pass-through is only partially reduced.
+\end{enumerate}
+\end{proposition}
+
+% -----------------------------------------------------------
+\subsection{Testable Predictions}
+\label{subsec:predictions}
+% -----------------------------------------------------------
+
+We translate Propositions~\ref{prop:irrelevance}--\ref{prop:unlimited_capped}
+and Corollary~\ref{cor:relevance} into four sharp, testable predictions with
+explicit functional forms for the empirical specifications.
+
+\paragraph{Prediction 1: Absorption effect (primary).}
+Let $\beta_t^F$ denote the coefficient from regressing Foreign interest rate
+changes on Home interest rate changes at date $t$. If the swap line relaxes
+a binding cross-border liquidity constraint at date $t^*$, then:
+\begin{equation}
+    \beta_t^F =
+    \begin{cases}
+        \beta^{\mathrm{pre}} & \text{for } t < t^*, \\
+        \beta^{\mathrm{pre}} - \delta & \text{for } t \geq t^*,
+    \end{cases}
+    \label{eq:beta_shift}
+\end{equation}
+where $\delta > 0$ is increasing in the pre-swap shadow price
+$\lambda_{t^*-1}^{b^F,H}$.
+
+From the BN asset pricing equation~\eqref{eq:asset_pricing}, the Foreign
+interest rate $i_t^F$ on a Home-currency asset satisfies
+\[
+    1 + i_t^F
+    = \frac{1}{\mathbb{E}_t\!\left[
+        \mu_{t,t+1}^F \cdot \Lambda_{t,t+1}^{j, b^F \to H}
+    \right]}.
+\]
+A Home rate shock $\Delta i_t^H$ passes through to $i_t^F$ via $\Lambda$.
+The swap line reduces $\Lambda$, dampening pass-through. By the chain rule:
+\begin{equation}
+    \delta
+    = \frac{\partial \beta^F}{\partial \Lambda^{b^F \to H}}
+    \cdot \frac{\partial \Lambda^{b^F \to H}}{\partial \lambda^{b^F,H}}
+    \cdot \frac{\partial \lambda^{b^F,H}}{\partial (\text{swap line})}.
+    \label{eq:delta_chain}
+\end{equation}
+Each factor is positive (by the asset pricing equation, the definition of
+$\Lambda$, and Corollary~\ref{cor:relevance}, respectively), so $\delta > 0$.
+
+\medskip\noindent\textbf{Empirical specification:}
+\begin{equation}
+    \Delta i_{c,t}
+    = \alpha_c
+    + \beta \cdot \Delta i_t^{US}
+    + \gamma \cdot \mathrm{Post}_{c,t}
+    + \delta \cdot \bigl(\Delta i_t^{US} \times \mathrm{Post}_{c,t}\bigr)
+    + \varepsilon_{c,t}.
+    \label{eq:spec_did}
+\end{equation}
+Prediction~1 implies $\hat{\delta} < 0$.
+
+\paragraph{Prediction 2: Network distance attenuation.}
+Let $d(c, H)$ denote the network distance from country $c$ to the Home
+country in the swap-line graph $G$. The absorption effect $\delta(d)$
+satisfies:
+\begin{equation}
+    \delta(d) =
+    \begin{cases}
+        \delta_0 > 0 & \text{if } d = 1, \\
+        \delta_0 \cdot \rho^{d-1} & \text{if } d \geq 2,
+        \quad \rho \in (0,1),
+    \end{cases}
+    \label{eq:delta_decay}
+\end{equation}
+with a threshold $d^*$ such that $\delta(d) \approx 0$ for $d > d^*$.
+
+At $d = 2$, country $c$ obtains Home currency via a $d=1$ intermediary.
+This introduces an additional friction $\phi_2$ and a second liquidity
+constraint, so the cross-border kernel compounds:
+\begin{equation}
+    \Lambda^{d=2}
+    = \Lambda^{d=1} \cdot \Lambda^{\mathrm{intermediary}},
+    \label{eq:kernel_compound}
+\end{equation}
+and since $\Lambda^{\mathrm{intermediary}} > 1$, the absorption effect
+attenuates. Iterating gives the geometric decay in~\eqref{eq:delta_decay}
+with $\rho = 1/\Lambda^{\mathrm{intermediary}} < 1$.
+
+\medskip\noindent\textbf{Empirical specification:}
+\begin{equation}
+    \Delta i_{c,t}
+    = \cdots
+    + \delta_1 \cdot \bigl(\Delta i_t^{US} \times \mathrm{Post}_{c,t}
+                      \times \mathbf{1}[d_c = 1]\bigr)
+    + \delta_2 \cdot \bigl(\Delta i_t^{US} \times \mathrm{Post}_{c,t}
+                      \times \mathbf{1}[d_c \geq 2]\bigr)
+    + \varepsilon_{c,t}.
+    \label{eq:spec_distance}
+\end{equation}
+Prediction~2 implies $|\hat{\delta}_1| > |\hat{\delta}_2|$, with
+$\hat{\delta}_2$ possibly insignificant.
+
+\paragraph{Prediction 3: Unlimited vs.\ capped.}
+Let $\delta^U$ and $\delta^C$ denote the absorption effects for countries
+with unlimited and capped swap lines, respectively. Then $\delta^U > \delta^C
+> 0$. Moreover, $\delta^U$ is independent of the pre-swap shadow price
+$\lambda_{t^*-1}^{b^F,H}$ (the unlimited line fully eliminates the
+constraint), while $\delta^C$ is decreasing in the severity of the pre-swap
+liquidity shortage.
+
+This follows directly from Proposition~\ref{prop:unlimited_capped}: an
+unlimited line sets $\lambda = 0$; a capped line at $\bar{M}$ sets
+$\lambda = \max\!\{0,\bar{\lambda} - g(\bar{M})\}$, which remains positive
+whenever $\bar{\lambda} > g(\bar{M})$.
+
+\medskip\noindent\textbf{Empirical specification:}
+\begin{equation}
+    \Delta i_{c,t}
+    = \cdots
+    + \delta^U \cdot \bigl(\Delta i_t^{US} \times \mathrm{Post}_{c,t}
+                      \times \mathrm{Unlimited}_c\bigr)
+    + \delta^C \cdot \bigl(\Delta i_t^{US} \times \mathrm{Post}_{c,t}
+                      \times \mathrm{Capped}_c\bigr)
+    + \varepsilon_{c,t}.
+    \label{eq:spec_unlim}
+\end{equation}
+Prediction~3 implies $|\hat{\delta}^U| > |\hat{\delta}^C|$.
+
+\paragraph{Prediction 4: State dependence (stress vs.\ calm).}
+The absorption effect $\delta_t$ is larger when the cross-border liquidity
+constraint is more severely binding:
+\begin{equation}
+    \frac{\partial \delta_t}{\partial \lambda_t^{b^F,H}} > 0.
+    \label{eq:state_dependence}
+\end{equation}
+Since $\lambda_t^{b^F,H}$ is unobservable, we use stress indicators $S_t$
+(VIX, TED spread, CIP basis) as proxies. In calm periods, $\lambda \approx 0$
+and the swap line is approximately irrelevant (Proposition~\ref{prop:irrelevance}).
+In stress periods, $\lambda \gg 0$ and the effect is large.
+
+\medskip\noindent\textbf{Empirical specification:}
+\begin{equation}
+    \Delta i_{c,t}
+    = \cdots
+    + \delta \cdot \bigl(\Delta i_t^{US} \times \mathrm{Post}_{c,t}\bigr)
+    + \eta   \cdot \bigl(\Delta i_t^{US} \times \mathrm{Post}_{c,t}
+                   \times S_t\bigr)
+    + \varepsilon_{c,t}.
+    \label{eq:spec_stress}
+\end{equation}
+Prediction~4 implies $\hat{\eta} < 0$ (stronger absorption during stress).
+
+% -----------------------------------------------------------
+\subsection{Network Diffusion Extension}
+\label{subsec:network}
+% -----------------------------------------------------------
+
+We embed the bilateral mechanism of Sections~\ref{subsec:swapline_def}---%
+\ref{subsec:predictions} in a network structure, generating predictions about
+system-level properties: contagion, amplification, and the
+absorption-vs-transmission threshold. Full proofs are deferred to the
+appendix and a companion paper.
+
+\paragraph{Network.}
+The swap-line network is a directed graph $G = (V, E, W)$ where $V$ is the
+set of countries, $E$ is the set of swap-line agreements
+($H \to F$ means $H$ provides its currency to $F$), and
+$W : E \to \{\text{unlimited},\, \text{capped}(\bar{M})\}$ assigns a type to
+each edge.
+
+\paragraph{Diffusion process.}
+Following \citet{LopezPintado2008}, define a \emph{liquidity diffusion
+process} on $G$. Each node $v$ has a liquidity state
+$\lambda_t^v \geq 0$ (shadow price of its cross-border constraint). A shock
+to the hub node (a US rate change) propagates through the network: nodes at
+distance $d$ from the hub receive the shock attenuated by $\rho^d$ if they
+have a swap line; otherwise they receive the full shock.
+
+\paragraph{Threshold structure.}
+Define the \emph{critical network distance}
+\begin{equation}
+    d^* = \min\!\bigl\{d : \delta(d) < \bar{\delta}\bigr\},
+    \label{eq:dstar}
+\end{equation}
+where $\bar{\delta}$ is the minimum absorption effect needed to offset
+direct financial-linkage transmission. For $d < d^*$, the swap line absorbs
+shocks; for $d \geq d^*$, attenuation is insufficient.
+
+\begin{proposition}[Absorption vs.\ Transmission Threshold]
+\label{prop:threshold}
+In a hub-and-spoke network centred on $H$:
+\begin{enumerate}[(i)]
+    \item Nodes at $d \leq d^*$ are net \emph{absorbers}: their $\beta$
+    falls post-swap-line.
+    \item Nodes at $d > d^*$ are net \emph{transmitters}: their $\beta$
+    is unchanged or rises.
+\end{enumerate}
+\end{proposition}
+
+\begin{proposition}[Network Topology Matters]
+\label{prop:topology}
+Compare two network structures with the same number of edges $|E|$:
+\begin{enumerate}[(a)]
+    \item \emph{Hub-and-spoke} (star graph centred on $H$): all $d=1$
+    nodes receive full absorption; no $d \geq 2$ attenuation chain.
+    Clean separation between absorbers and transmitters.
+    \item \emph{Distributed} (random graph with average degree
+    $\bar{k}$): some nodes at $d=1$, others at $d \geq 2$. Average
+    absorption is lower, and contagion cascades are possible.
+\end{enumerate}
+\end{proposition}
+
+\begin{proposition}[Contagion Cascade]
+\label{prop:cascade}
+In the distributed network, if a $d=1$ intermediary country loses its swap
+line (or its banking system fails to pass through liquidity), all $d=2$
+countries depending on it experience a discrete jump in $\lambda^{b,H}$.
+The cascade condition, adapting \citet{LopezPintado2008} Proposition~2, is:
+\begin{equation}
+    \bar{k} \cdot (1 - \rho) > 1
+    \quad \Longrightarrow \quad
+    \text{cascade possible.}
+    \label{eq:cascade_condition}
+\end{equation}
+\end{proposition}
+
+\begin{remark}
+Propositions~\ref{prop:threshold}--\ref{prop:cascade} are stated in
+reduced form. Full proofs require specifying the stochastic process for
+shocks on the network and the equilibrium concept for multi-country
+liquidity provision. This development is pursued jointly with a coauthor
+specialising in network economics. The bilateral results
+(Propositions~\ref{prop:irrelevance}--\ref{prop:unlimited_capped} and
+Predictions~1--4) are self-contained and do not depend on this subsection.
+\end{remark}
+
+% -----------------------------------------------------------
+\subsection{Mapping Theory to Empirics}
+\label{subsec:mapping}
+% -----------------------------------------------------------
+
+Table~\ref{tab:theory_empirics} provides an exhaustive mapping from every
+theoretical object to an observable and an empirical design element.
+
+\begin{table}[htbp]
+\centering
+\caption{Theory-to-Empirics Mapping}
+\label{tab:theory_empirics}
+\small
+\begin{tabular}{@{}clllll@{}}
+\toprule
+\# & Theoretical object & Symbol & Observable/proxy
+   & Data source & Empirical design \\
+\midrule
+1 & Shadow price, domestic & $\lambda^{h^k} = \frac{i^k}{1+i^k}$
+  & 3-month interbank rate & FRED, BIS
+  & Dep.\ variable $\Delta i_{c,t}$ \\[4pt]
+2 & Shadow price, cross-border & $\lambda^{b^F,H}$
+  & CIP basis (3M) & Bloomberg, \citet{DuTepperVerdelhan2018}
+  & Mechanism test \\[4pt]
+3 & Cross-border kernel & $\Lambda^{j, b^F \to H}$
+  & Rate shock amplification & Regression coefficients
+  & Pass-through $\beta_h$ \\[4pt]
+4 & Liquidity premium & $LP^{j, F \to H}$
+  & Sovereign spread residual & Sovereign CDS
+  & Mechanism test \\[4pt]
+5 & Swap line activation & $\Delta M^H > 0$
+  & Announcement / drawdown & Fed H.4.1; ECB
+  & Treatment $\mathrm{Post}_{c,t}$ \\[4pt]
+6 & Equivalence breakdown & $\delta \neq 0$
+  & $\beta$ changes post-treatment & DiD output
+  & Main result \\[4pt]
+7 & Unlimited vs.\ capped & $\bar{M} = \infty$ vs.\ $\bar{M} < \infty$
+  & Agreement terms & CB press releases
+  & Heterogeneity: $\hat{\delta}^U$ vs.\ $\hat{\delta}^C$ \\[4pt]
+8 & Network distance & $d(c,H)$ in $G$
+  & \texttt{dist\_USA} & Bahaj-Fuchs-Reis (2024)
+  & Heterogeneity: $\hat{\delta}_1$ vs.\ $\hat{\delta}_2$ \\[4pt]
+9 & Binding constraint & $\lambda_t^{b^F,H} > 0$
+  & VIX, TED spread, CIP basis & CBOE, Bloomberg
+  & Interaction $\hat{\eta}$ \\[4pt]
+10 & Friction wedge & $\phi$
+   & Cross-border banking integration & BIS locational stats
+   & Control / heterogeneity \\[4pt]
+11 & Cascade condition & $\bar{k}(1{-}\rho) > 1$
+   & Swap-line degree $\times$ attenuation & Network data
+   & Suggestive evidence \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Identification strategy implied by theory.}
+The theory delivers a precise identification strategy:
+\begin{enumerate}
+    \item \textbf{Treatment.} Swap line activation changes
+    $\mathcal{L}^{b^F,H}$ (Lemma~\ref{lem:swap_as_omo}).
+
+    \item \textbf{Control.} Countries without swap lines (or with
+    $d > d^*$) serve as the counterfactual.
+
+    \item \textbf{Parallel trends.} Required by the theory: in the absence
+    of treatment, $\beta^F$ should be stable because the cross-border
+    liquidity kernel does not change.
+
+    \item \textbf{Exclusion restriction.} The swap line affects Foreign
+    interest rates \emph{only} through the cross-border liquidity channel
+    (Corollary~\ref{cor:relevance}). Alternative channels (signalling,
+    fiscal backing) would violate wealth or span neutrality---testable via
+    placebo checks.
+
+    \item \textbf{Mechanism.} The CIP basis ($\lambda^{b^F,H}$) and the
+    sovereign spread residual ($LP^j$) should move first, with interest
+    rates adjusting second. This pins down the causal chain:
+    swap line $\to$ $\lambda$ falls $\to$ $\Lambda$ falls $\to$ $LP$ falls
+    $\to$ $\beta$ falls.
+\end{enumerate}
+
+\paragraph{Summary of theoretical contributions.}
+Table~\ref{tab:contributions} summarises the relationship between our
+results and the BN~(2019) foundations.
+
+\begin{table}[htbp]
+\centering
+\caption{Theoretical Contributions Relative to Brunnermeier-Niepelt (2019)}
+\label{tab:contributions}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Result & BN foundation & Our extension \\
+\midrule
+Proposition~\ref{prop:irrelevance} (Irrelevance)
+  & Theorem~1 (equivalence)
+  & Cross-border; failure via $\mathcal{L}^{b^F,H}$ \\
+Corollary~\ref{cor:relevance} (Relevance)
+  & Liquidity kernel $\Lambda$ (Eq.~14)
+  & Cross-border kernel; absorption mechanism \\
+Proposition~\ref{prop:unlimited_capped} (Unlimited/Capped)
+  & OMO definition (Def.~3)
+  & Heterogeneous OMOs with capacity constraints \\
+Predictions~1--4
+  & Asset pricing (Eq.~13), $\lambda = i/(1+i)$
+  & Mapping to DiD, heterogeneity, interactions \\
+Propositions~\ref{prop:threshold}--\ref{prop:cascade} (Network)
+  & Not in BN
+  & Adapts \citet{LopezPintado2008} to liquidity diffusion \\
+CIP basis as $\lambda^{b^F,H}$
+  & $\lambda = i/(1+i)$ (BN Eq.~6)
+  & Cross-border; connects to \citet{DuTepperVerdelhan2018} \\
+\bottomrule
+\end{tabular}
+\end{table}

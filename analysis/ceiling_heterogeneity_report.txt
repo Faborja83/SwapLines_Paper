@@ -1,0 +1,61 @@
+========================================================================
+PROPOSITION 3 TEST: UNLIMITED vs. CAPPED SWAP LINES
+Liquidity Lines and the Global Financial Cycle
+========================================================================
+
+BN Proposition 3: |ATT| is larger for UNLIMITED lines than CAPPED.
+
+Direct unlimited treated: ['CHE', 'GBR', 'JPN']
+Direct capped treated:    ['AUS', 'BRA', 'CHL', 'COL', 'DNK', 'GHA', 'HKG', 'IDN', 'KOR', 'LKA', 'NOR', 'NZL', 'SGP', 'SWE'] (empty = all Fed lines unlimited)
+Indirectly connected:     ['ALB', 'AND', 'ARE', 'BGR', 'CHN', 'EST', 'HRV', 'HUN', 'IND', 'ISL', 'LVA', 'MKD', 'MNE', 'MYS', 'PHL', 'POL', 'ROU', 'SMR', 'SRB', 'THA', 'TUR', 'XKX']
+Never-treated control:    31 countries
+
+─── AGGREGATE ATT (e >= 0) ──────────────────────────────────────────
+  ATT (direct unlimited): -0.9676
+  ATT (indirect): n/a
+
+  Note: All direct Fed lines in 2000-2025 sample are UNLIMITED.
+  The heterogeneity test compares unlimited-direct (dist=1) vs.
+  hub-connected-indirect (dist=2) — a network distance test that
+  proxies for line size/credibility (Prop 3) and distance (Prop 4).
+
+─── EVENT STUDY ─────────────────────────────────────────────────────
+   e   ATT_unlim       SE       t   ATT_indir       SE       t
+-----------------------------------------------------------------
+  -6     -2.3813    3.048  -0.781                               ←pre
+  -5     -4.6318   5.7987  -0.799                               ←pre
+  -4      0.0907   1.6142   0.056                               ←pre
+  -3      0.1756   1.8975   0.093                               ←pre
+  -2     -0.1193   0.4217  -0.283                               ←pre
+  -1                                                            ←pre
+   0      0.1213   0.1608   0.755                               ←onset
+   1     -0.2409   0.3692  -0.653                               
+   2     -0.3051   0.5237  -0.583                               
+   3     -0.2514   0.6233  -0.403                               
+   4     -0.2271   0.6648  -0.342                               
+   5     -0.2415   0.6955  -0.347                               
+   6       -0.24   0.7059   -0.34                               
+   7     -0.2665   0.7001  -0.381                               
+   8     -0.2907   0.7031  -0.413                               
+   9     -0.3308   0.7208  -0.459                               
+  10     -0.4267    0.756  -0.564                               
+  11     -0.4117   0.8371  -0.492                               
+  12     -0.3393   1.5767  -0.215                               
+  13     -1.0565   3.4903  -0.303                               
+  14     -1.4117   2.0827  -0.678                               
+  15     -1.6039   1.8095  -0.886                               
+  16     -1.5226   1.6481  -0.924                               
+  17     -1.8298   1.7261   -1.06                               
+  18     -2.1313   1.8067   -1.18                               
+  19     -2.8963   2.4618  -1.177                               
+  20     -1.6983    1.584  -1.072                               
+  21     -0.9252    1.553  -0.596                               
+  22     -1.1315   1.9102  -0.592                               
+  23     -1.7892   2.1781  -0.821                               
+  24     -2.7434   2.4235  -1.132                               
+
+─── INTERPRETATION ──────────────────────────────────────────────────
+  If ATT_unlimited != ATT_indirect → Prop 3 or Prop 4 holds.
+  If both ≈ 0 → BN irrelevance holds regardless of size/distance.
+========================================================================
+Output: C:\Users\Faborja\Downloads\SwapLines_Paper\analysis\ceiling_heterogeneity_results.csv

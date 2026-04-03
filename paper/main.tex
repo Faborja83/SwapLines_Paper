@@ -1,0 +1,143 @@
+% ============================================================
+% main.tex
+% Liquidity Lines and the Global Financial Cycle:
+% Shock Absorbers or Shock Transmitters?
+% ============================================================
+
+\documentclass[12pt]{article}
+
+\usepackage[margin=1.25in]{geometry}
+\usepackage{amsmath, amsthm, amssymb}
+\usepackage{booktabs, array, longtable}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage{setspace}
+\usepackage[shortlabels]{enumitem}
+\usepackage{threeparttable}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{soul}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{result}{Result}
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\doublespacing
+\setlength{\parskip}{0pt}
+\captionsetup{font=small, labelfont=bf}
+
+\hypersetup{
+  colorlinks = true,
+  linkcolor  = blue!60!black,
+  citecolor  = blue!60!black,
+  urlcolor   = blue!60!black,
+}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\prob}{\mathbb{P}}
+\newcommand{\betai}{\hat{\beta}_{i,t}}
+\newcommand{\distUSA}{\text{dist}_{USA,i,t}}
+\newcommand{\CITE}[1]{\textcolor{orange}{\textbf{[CITE: #1]}}}
+
+\newcommand{\lpeq}{%
+  \begin{align}
+    \hat{\beta}_{i,t+h} - \hat{\beta}_{i,t-1} &=
+      \alpha_i + \gamma_t \nonumber \\
+    &+ \delta_h \cdot D_{i,t} \nonumber \\
+    &+ \theta_h \cdot (D_{i,t} \times \distUSA) \nonumber \\
+    &+ \rho_h   \cdot \bar{\beta}_{-i,t}^{\text{net}} \nonumber \\
+    &+ \phi_h   \cdot \hat{\beta}_{i,t-1} + \varepsilon_{i,t+h}
+    \label{eq:lp_spec}
+  \end{align}%
+}
+
+\title{%
+  \textbf{Central Bank Swap Lines, Monetary Co-movement,}\\
+  \textbf{and the Global Financial Cycle}%
+}
+
+\author{%
+  Francisco Borja Aviles\\
+  Universidad San Francisco de Quito%
+}
+
+\date{\today}
+
+\begin{document}
+
+\pagenumbering{gobble}
+\hypersetup{pageanchor=false}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+\noindent
+Do central bank swap lines insulate recipient economies from US
+monetary conditions, or do they reinforce cross-border monetary
+co-movement? We study this question using the Bahaj--Fuchs--Reis monthly
+network panel combined with country-level short-term interest rates for
+2000--2025. Our outcome is a rolling estimate of bilateral monetary
+co-movement between each country and the United States.
+
+Our benchmark design is a staggered Callaway--Sant'Anna
+difference-in-differences specification in which treatment is first
+activation of a direct Federal Reserve swap line. We find no
+statistically detectable average effect of direct activation on
+bilateral short-rate co-movement (ATT $= 1.38$, $t = 0.73$), and the
+event-study coefficients show no meaningful pre-trend. This null is the
+paper's cleanest causal result.
+
+We then estimate local projections with country and time effects to
+study network dynamics. The direct activation coefficient remains close
+to zero at all horizons, but a network spatial lag displays a
+horizon-dependent pattern of absorption on impact, propagation at medium
+horizons, and reversion at longer horizons. Because the spatial lag is
+not a fully identified peer-effects design, we interpret this second
+result as reduced-form evidence on network dynamics rather than as a
+separate causal estimate.
+
+The results suggest that direct swap-line activation is not associated
+with a robust average change in bilateral monetary co-movement, even
+though the broader liquidity network may shape the timing of
+international transmission.
+\smallskip
+
+\noindent
+\textbf{Keywords:} swap lines, global financial cycle, monetary policy
+transmission, network contagion, local projections, monetary autonomy.
+
+\noindent
+\textbf{JEL codes:} E52, F33, F42, G15.
+\end{abstract}
+
+\clearpage
+\hypersetup{pageanchor=true}
+\pagenumbering{arabic}
+
+\input{section1_intro}
+\input{section2_theory}
+\input{section4_data}
+\input{section5_results}
+\input{section7_conclusion}
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{swaplines}
+
+\end{document}

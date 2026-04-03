@@ -1,0 +1,28 @@
+\begin{table}[htbp]
+\centering
+\caption{Summary Statistics}
+\label{tab:sumstats}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Variable & $N$ & Mean & SD & Min & P25 & P50 & P75 & Max \\
+\midrule
+$\beta^{12m}_{i,t}$  (full sample) & 7,235 & 0.4484 & 9.7726 & -150.57 & -0.32 & 0.28 & 1.09 & 224.50 \\
+$\beta^{12m}_{i,t}$  (switchers, pre-treatment) & 2,579 & 0.0684 & 5.4073 & -32.99 & -0.47 & 0.19 & 1.04 & 49.29 \\
+$\beta^{12m}_{i,t}$  (switchers, post-treatment) & 1,355 & 0.2400 & 4.9345 & -73.20 & -0.03 & 0.21 & 0.91 & 47.19 \\
+$\beta^{12m}_{i,t}$  (never-treated control) & 2,691 & 0.8184 & 14.6511 & -150.57 & -0.54 & 0.44 & 1.39 & 224.50 \\
+$\beta^{24m}_{i,t}$  (robustness) & 7,238 & 0.4744 & 5.1583 & -125.86 & -0.22 & 0.37 & 1.09 & 147.63 \\
+3m interbank rate (\%) & 7,413 & 5.2712 & 8.0294 & -0.93 & 1.44 & 3.96 & 6.90 & 400.27 \\
+US 3m rate (\%) & 23,088 & 2.1918 & 2.0145 & 0.09 & 0.29 & 1.59 & 4.13 & 6.73 \\
+Reachable nodes via USA & 23,088 & 10.3861 & 15.2264 & 0.00 & 0.00 & 0.00 & 29.00 & 42.00 \\
+$\text{dist}_{USA}$  (connected only) & 8,020 & 2.0708 & 0.9910 & 0.00 & 1.00 & 2.00 & 3.00 & 5.00 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item \textit{Notes:} Panel of 74 countries $\times$ 312 months (Jan 2000 -- Dec 2025).
+\item $\beta^{12m}_{i,t}$ is the 12-month rolling OLS slope of country $i$'s 3-month
+interbank rate on the US 3-month rate. Switchers: 13 countries that activate a Fed
+swap line during the sample. Never-treated: 54 countries. Always-treated (CAN, MEX)
+excluded from DiD sample.
+\end{tablenotes}
+\end{table}

@@ -1,0 +1,164 @@
+% ============================================================
+% Results
+% ============================================================
+
+\section{Results}
+\label{sec:results}
+
+The empirical section keeps one result as the causal anchor and
+one result as reduced-form network evidence. The direct benchmark asks
+whether first activation of a bilateral Federal Reserve line changes a
+country's short-rate co-movement with the United States on average. The
+second exercise asks whether co-movement exhibits structured dynamics
+inside the broader liquidity-line network even when the direct bilateral
+effect is close to zero.
+
+%------------------------------------------------------------
+\subsection{Direct-Line Benchmark: Staggered DiD}
+\label{subsec:cs_did}
+%------------------------------------------------------------
+
+Our benchmark design follows \citet{CallawaySantAnna2021}. Treatment is
+first activation of a direct Federal Reserve line. The outcome is the
+12-month rolling co-movement coefficient $\hat{\beta}_{i,t}$. The
+comparison group is the set of never-treated countries in the matched
+panel, and standard errors come from a 500-draw country-clustered
+bootstrap.
+
+The effective treatment sample contains six activation cohorts:
+September 2001 (GBR), December 2007 (CHE), September 2008
+(AUS, DNK, JPN, NOR, SWE), October 2008 (BRA, KOR, NZL, SGP),
+April 2020 (HKG, IDN), and June 2020 (CHL). The remaining direct
+switchers without rate data---COL, GHA, and LKA---are outside the
+benchmark sample.
+
+Table~\ref{tab:cs_did_aggregate} reports the central result. The
+aggregate post-treatment ATT is $+1.38$ with a bootstrap standard error
+of $1.89$ ($t = 0.73$). The point estimate is not only imprecise but
+also highly unstable over event time, with small negative estimates near
+onset and wide confidence intervals at longer horizons. The event study
+shows no problematic pre-trend; the largest pre-treatment absolute
+$t$-statistic is 0.95. Taken together, the evidence supports a narrow
+claim: within this sample, direct line activation does not
+produce a robust average shift in bilateral co-movement.
+
+\begin{result}
+\textbf{Result 1 (Direct-line neutrality).}
+In the benchmark DiD, direct swap-line activation has no
+statistically detectable average effect on bilateral short-rate
+co-movement. This null is the paper's cleanest causal result and is
+consistent with Proposition~\ref{prop:irrelevance}.
+\end{result}
+
+\begin{table}[htbp]
+\centering
+\caption{CS-DiD Benchmark: Direct Swap-Line Activation and Co-movement}
+\label{tab:cs_did_aggregate}
+\small
+\begin{tabular}{lcccc}
+\toprule
+ & Estimate & Bootstrap SE & $t$ & 95\% CI \\
+\midrule
+Post-treatment ATT ($e \geq 0$) & $+1.38$ & $1.89$ & $+0.73$ & $[-2.32,\ +5.09]$ \\
+\midrule
+\multicolumn{5}{l}{\textit{Selected event times}} \\
+\quad $e = 0$  & $-0.17$ & $0.21$ & $-0.81$ & $[-0.60,\ +0.25]$ \\
+\quad $e = 1$  & $-0.38$ & $0.48$ & $-0.80$ & $[-1.33,\ +0.56]$ \\
+\quad $e = 4$  & $-0.45$ & $0.91$ & $-0.50$ & $[-2.23,\ +1.33]$ \\
+\quad $e = 12$ & $+4.49$ & $4.82$ & $+0.93$ & $[-4.95,\ +13.94]$ \\
+\quad $e = 24$ & $-0.48$ & $1.20$ & $-0.40$ & $[-2.82,\ +1.87]$ \\
+\midrule
+Pre-trend check & \multicolumn{4}{c}{Max $|t|$ for $e<0$ = $0.95$} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item \textit{Notes.} Callaway--Sant'Anna outcome-regression estimator with
+never-treated controls. Treated units are direct Federal Reserve recipients
+with usable rate histories. Standard errors use a country-clustered bootstrap
+with 500 draws.
+\end{tablenotes}
+\end{table}
+
+%------------------------------------------------------------
+\subsection{Reduced-Form Network Dynamics}
+\label{subsec:lp_network}
+%------------------------------------------------------------
+
+We next estimate a local-projection specification in the spirit of
+\citet{Jorda2005} that allows the response of co-movement to vary with
+network position and with a contemporaneous network summary statistic.
+This second exercise is useful because a direct bilateral null does not
+rule out dynamics in the surrounding swap-line graph. At the same time,
+the spatial lag is not a fully identified peer-effects coefficient, so
+the resulting patterns should be interpreted as reduced-form evidence
+rather than as a causal network multiplier.
+
+Three facts stand out in Table~\ref{tab:lp_selected}. First, the direct
+local-projection coefficient $\hat{\delta}_h$ stays close to zero at all
+horizons, reinforcing the DiD benchmark. Second, the interaction with
+network distance $\hat{\theta}_h$ is negative throughout, but estimated
+too imprecisely to support a strong hierarchy claim across direct and
+indirect nodes. Third, the spatial lag $\hat{\rho}_h$ exhibits a clear
+three-phase pattern: large negative values on impact, positive values at
+medium horizons, and negative values again after about 17 months.
+
+\begin{result}
+\textbf{Result 2 (Reduced-form network pattern).}
+The direct effect of activation remains near zero in the local
+projections, but the spatial lag follows a horizon-dependent
+absorption--propagation--reversion pattern. We interpret this as
+structured reduced-form evidence on network dynamics, not as a separate
+causal estimate.
+\end{result}
+
+\begin{table}[htbp]
+\centering
+\caption{Selected Local-Projection Coefficients}
+\label{tab:lp_selected}
+\small
+\begin{tabular}{rcccccc}
+\toprule
+$h$ & $\hat{\delta}_h$ & $t(\delta_h)$ & $\hat{\theta}_h$ & $t(\theta_h)$ & $\hat{\rho}_h$ & $t(\rho_h)$ \\
+\midrule
+0  & $+0.29$ & $+0.99$ & $-0.04$ & $-0.29$ & $-3.47$ & $-3.77$ \\
+1  & $+0.55$ & $+1.11$ & $-0.05$ & $-0.18$ & $-3.49$ & $-2.63$ \\
+4  & $+0.40$ & $+0.48$ & $-0.21$ & $-0.44$ & $+0.99$ & $+2.54$ \\
+7  & $+0.02$ & $+0.02$ & $-0.62$ & $-0.88$ & $+1.94$ & $+2.00$ \\
+12 & $-0.26$ & $-0.15$ & $-0.91$ & $-1.17$ & $+0.73$ & $+1.96$ \\
+17 & $-0.26$ & $-0.15$ & $-0.68$ & $-1.02$ & $-0.34$ & $-2.12$ \\
+18 & $-0.03$ & $-0.01$ & $-0.70$ & $-1.06$ & $-0.68$ & $-3.56$ \\
+20 & $+0.15$ & $+0.08$ & $-0.68$ & $-1.03$ & $-1.14$ & $-2.64$ \\
+23 & $-0.18$ & $-0.12$ & $-0.82$ & $-1.18$ & $-0.95$ & $-1.77$ \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item \textit{Notes.} $\hat{\delta}_h$ is the direct activation coefficient,
+$\hat{\theta}_h$ interacts activation with network distance, and
+$\hat{\rho}_h$ is the contemporaneous spatial lag. Country and time
+effects are absorbed in the local-projection regressions, and standard
+errors are clustered by country.
+\end{tablenotes}
+\end{table}
+
+%------------------------------------------------------------
+\subsection{Interpretive Scope}
+\label{subsec:results_scope}
+%------------------------------------------------------------
+
+Two empirical choices remain outside the paper's central claim. First,
+we do not use the capped-versus-unlimited split as a main result. The
+theory motivates that contrast, but the available heterogeneity cut is
+too thin and too sensitive to classification choices to carry the core
+argument. Second, we do not interpret the spatial lag as a fully
+identified spillover coefficient. The pattern is informative precisely
+as disciplined reduced-form evidence; stronger causal language would
+require a tighter design against common shocks and reflection.
+
+This interpretation sharpens the paper's contribution. The direct-effect
+null is the causal anchor. The network pattern is the main descriptive
+regularity that complements that benchmark. Together they imply that the
+relevant question is not simply whether swap lines ``work,'' but whether
+their effects operate at the bilateral margin, through wider network
+timing, or both.

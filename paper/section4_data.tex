@@ -1,0 +1,82 @@
+% ============================================================
+% Data
+% ============================================================
+
+\section{Data}
+\label{sec:data}
+
+Our empirical work combines two panels. The first is the
+Bahaj--Fuchs--Reis monthly network file, which tracks bilateral
+liquidity-line connections between January 2000 and December 2025. The
+cleaned network panel covers 74 countries over 312 months, for a total
+of 23,088 country-month observations. For each country-month we observe
+the shortest-path distance to the United States, the ceiling on the
+line, reachable nodes, and standard network-position measures such as
+in-closeness and betweenness. In the primary design, treatment is first
+activation of a \emph{direct bilateral} Federal Reserve line
+($\mathrm{dist}_{USA}=1$). We exclude pooled funds from the main
+treatment definition because their activation and governance differ from
+bilateral central-bank arrangements.
+
+The second panel contains monthly short-term interest rates. The rate
+file provides coverage for 27 countries; when merged to the
+network panel, 26 countries have both network and rate data, yielding
+4,814 matched country-month observations. Among direct Federal Reserve
+recipients, the matched sample includes
+GBR, CHE, AUS, DNK, JPN, NOR, SWE, BRA, KOR, NZL, SGP, HKG, IDN, and
+CHL. Three direct switchers---COL, GHA, and LKA---still lack usable
+rate series and therefore do not contribute to the benchmark
+difference-in-differences design.
+
+The main outcome variable is the rolling 12-month slope coefficient from
+a bivariate regression of changes in country $i$'s short rate on changes
+in the US short rate. Higher values of $\hat{\beta}_{i,t}$ indicate
+tighter bilateral co-movement with the US monetary cycle; lower values
+indicate greater autonomy. We also compute a 24-month version for
+robustness and preserve the monthly first differences of both the local
+and US rates for extensions.
+
+Two sample choices are important. First, missing $\mathrm{dist}_{USA}$
+does \emph{not} mean missing network data; it means that the country is
+not connected to the United States in that month, and these observations
+form the disconnected comparison group. Second, the benchmark DiD
+excludes CAN and MEX because they are already directly linked at the
+start of the sample, and it excludes the euro-area aggregate EA because
+it overlaps mechanically with member-country interest-rate series used
+elsewhere in the panel.
+
+\begin{table}[htbp]
+\centering
+\caption{Core Sample Construction}
+\label{tab:core_sample}
+\small
+\begin{tabular}{lr}
+\toprule
+Statistic & Value \\
+\midrule
+Network countries & 74 \\
+Months & 312 \\
+Network country-month observations & 23,088 \\
+Countries with any rate data & 27 \\
+Matched countries (network + rate data) & 26 \\
+Matched country-month observations & 4,814 \\
+Direct switchers with usable rate data & 14 \\
+Remaining direct switchers without rate data & 3 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item \textit{Notes.} ``Direct switchers with usable rate data'' refers to the
+benchmark DiD sample after excluding CAN and MEX (always treated) and the
+euro-area aggregate EA. The remaining missing direct switchers are
+COL, GHA, and LKA.
+\end{tablenotes}
+\end{table}
+
+Two additional datasets are available for extensions beyond the core
+analysis. First, a monthly Jaroci\'nski--Karadi shock file can support a
+shock-identified local-projection design for mechanism analysis.
+Second, US and euro-area inflation-disaster files are available in
+Stata format and can be integrated into a credibility design. We leave
+both extensions outside the core paper until they are fully integrated
+and validated.

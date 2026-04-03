@@ -1,0 +1,22 @@
+Network Visuals Report
+======================
+
+Inputs
+- Panel file: C:\Users\Faborja\Downloads\SwapLines_Paper\analysis\panel_master.csv
+- Line-level file: C:\Users\Faborja\Downloads\Datasets\Dataset on the Global Network of Liquidity Lines\web-lines-main\web-lines-main\liquidity_lines_0126.csv
+- Edge filter: bilateral USD-related lines (currency_of_deal contains USD or source_currency == USD), excluding pooled funds.
+
+Static snapshot summary
+- 2008-10: edges=25, direct=15, indirect=9, further_connected=0
+- 2011-12: edges=9, direct=7, indirect=6, further_connected=14
+- 2020-04: edges=29, direct=18, indirect=9, further_connected=17
+
+Animation
+- Frames: 312
+- Date range: 2000-01 to 2025-12
+
+Outputs
+- C:\Users\Faborja\Downloads\SwapLines_Paper\analysis\network_visuals\paper_network_snapshots.png
+- C:\Users\Faborja\Downloads\SwapLines_Paper\analysis\network_visuals\paper_network_snapshots.pdf
+- C:\Users\Faborja\Downloads\SwapLines_Paper\analysis\network_visuals\github_network_animation.html
+- C:\Users\Faborja\Downloads\SwapLines_Paper\analysis\network_visuals\network_animation_data.json
